@@ -1,0 +1,64 @@
+/* Контейнер для кнопок переключения */
+.view-toggle {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 0 10px;
+}
+
+/* Базовый стиль кнопок */
+.view-toggle button {
+  background: none;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  color: #555;
+}
+
+.view-toggle button:hover {
+  background-color: #f0f0f0;
+  border-color: #999;
+}
+
+/* Активная кнопка */
+.view-toggle button.active {
+  background-color: #007bff;
+  border-color: #007bff;
+  color: white;
+}
+
+/* ===== РЕЖИМЫ ОТОБРАЖЕНИЯ ===== */
+
+/* Режим списка (построчно) */
+.article.row {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Режим плитки (сетка 3 колонки) */
+.article.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* Дополнительная адаптивность для плитки на маленьких экранах */
+@media (max-width: 768px) {
+  .article.grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .article.grid {
+    grid-template-columns: 1fr;
+  }
+}
